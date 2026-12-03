@@ -915,8 +915,8 @@ html[lang="uz"] .who b{margin:1px 0 3px}
 <script>
 // Форма заявки с отправкой в amoCRM: в окне (VSL-воронка на отдел продаж) или прямо на странице (подкаст, там окна #vm нет)
 (function () {
-  // Поля вебхука строго по ссылке от технаря: name, phone, pipeline_id, status_id, tag_id, lead_name
-  var AMO = { url: 'https://uranusinvest26.salesof.tech/target_lesson/wh.php', pipeline_id: '9281542', status_id: '83145282', tag_id: '248941', lead_name: 'Подкаст: заявка в клуб' };
+  // Поля вебхука строго по ссылке от технаря: name, phone, pipeline_id, status_id, tag_id; lead_name уходит, только если задан
+  var AMO = { url: 'https://uranusinvest26.salesof.tech/target_lesson/wh.php', pipeline_id: '9281542', status_id: '83145282', tag_id: '248941', lead_name: 'YT подкаст' };
 
   var vm = document.getElementById('vm'), box = vm && vm.querySelector('.tm-box');
   var form = document.getElementById('lead-form'), done = document.getElementById('done'), failBox = document.getElementById('fail');
@@ -990,7 +990,7 @@ html[lang="uz"] .who b{margin:1px 0 3px}
     sending = true; btn.disabled = true; failBox.hidden = true;
     var leadId = form.dataset.leadId || (form.dataset.leadId = 'L' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
     var url = AMO.url + '?name=' + encodeURIComponent(name) + '&phone=' + phone + '&pipeline_id=' + AMO.pipeline_id +
-      '&status_id=' + AMO.status_id + '&tag_id=' + AMO.tag_id + '&lead_name=' + encodeURIComponent(AMO.lead_name);
+      '&status_id=' + AMO.status_id + '&tag_id=' + AMO.tag_id + (AMO.lead_name ? '&lead_name=' + encodeURIComponent(AMO.lead_name) : '');
     // Ответ чужого домена прочитать нельзя: ждём, что запрос ушёл; если через 5 с тишина, тоже считаем отправленным
     var timer = setTimeout(function () { success(leadId); }, 5000);
     fetch(url, { method: 'GET', mode: 'no-cors', keepalive: true })

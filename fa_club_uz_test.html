@@ -797,6 +797,69 @@ html.tm-lock,html.tm-lock body{overflow:hidden}
 .t-res .btn.btn-q:hover{background:rgba(217,181,108,.14);border-color:var(--gold);box-shadow:none}
 .t-res .btn.btn-q .arr{background:rgba(217,181,108,.16);color:var(--gold-l)}
 
+/* Чекбоксы согласия (только узбекская страница клуба): обязательное и необязательное */
+.cons{display:grid;grid-template-columns:auto 1fr;column-gap:11px;align-items:start;margin:0 -10px 2px;padding:7px 10px;border:1px solid transparent;border-radius:12px;transition:border-color .2s,background .2s}
+.cons input{-webkit-appearance:none;appearance:none;width:20px;height:20px;margin:2px 0 0;border:1.5px solid rgba(217,181,108,.75);border-radius:7px;background:rgba(255,255,255,.04);cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s}
+.cons input:checked{border-color:var(--gold);background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322140a' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat}
+.cons input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.cons label{font-size:12.5px;line-height:1.38;color:#d9d0c2;cursor:pointer}
+.cons .emsg{margin-top:6px;font-size:13.5px;font-weight:600}
+.cons.err{--err:#ff4d4d;border-color:var(--err);background:rgba(255,92,92,.07)}
+.cons.err input{border-color:var(--err);box-shadow:0 0 0 4px rgba(255,92,92,.16)}
+.cons.err .emsg{display:block;animation:consMsg .38s ease both}
+.cons.shake{animation:consShake .45s ease}
+@keyframes consMsg{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes consShake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.cons.shake,.cons.err .emsg{animation:none}}
+.cons-opt{margin-bottom:12px}
+/* короткая формулировка + раскрывающийся полный текст */
+.cons-body{font-size:12.5px;line-height:1.38}
+.cons-body label{display:inline}
+.cons-more{display:inline;margin-left:6px;padding:0;border:0;background:none;font:600 12.5px/1.38 var(--body);color:var(--gold-l,#f0d79a);text-decoration:underline;text-decoration-color:rgba(217,181,108,.6);text-underline-offset:3px;cursor:pointer}
+.cons-more::after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 3px 6px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg);transition:transform .25s}
+.cons-more[aria-expanded="true"]::after{transform:rotate(-135deg);margin-bottom:-1px}
+.cons-more:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.cons-full{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .32s ease,opacity .25s ease,visibility 0s .32s}
+.cons-full.open{grid-template-rows:1fr;visibility:visible;opacity:1;transition-delay:0s}
+.cons-full>div{overflow:hidden;min-height:0;padding-top:0;font-size:12.5px;line-height:1.38;color:#bdb4a6}
+.cons-full.open>div{padding-top:8px}
+@media (prefers-reduced-motion:reduce){.cons-full,.cons-more::after{transition:none}}
+
+/* VSL-воронки: кнопка в карточке вместо формы и поля формы в окне (такие же, как на посадочной клуба) */
+.vsl-go{padding:22px 32px 32px}
+.vsl-go .btn,#lead-form .btn{min-height:68px;font-size:17.5px;border-radius:18px;text-decoration:none}
+.vsl-go .btn .arr,#lead-form .btn .arr{width:50px;height:50px;border-radius:14px}
+@media (max-width:520px){.vsl-go{padding:18px 22px 26px}}
+
+/* поля формы в окне */
+#vm .pill{display:inline-block;color:var(--gold);font:600 12px var(--body);letter-spacing:.14em;text-transform:uppercase}
+#vm .fld{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px;padding:15px 18px;margin-bottom:14px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);transition:border-color .2s,box-shadow .2s,background .2s}
+#vm .fld>svg{width:23px;height:23px;color:var(--gold);fill:none;stroke:currentColor;stroke-width:1.7}
+#vm .fld label{display:block;font-size:13px;color:var(--ink3);letter-spacing:.02em}
+#vm .fld input{width:100%;padding:4px 0 0;font:500 18px var(--body);color:var(--ink);background:none;border:0;outline:none}
+#vm .fld input::placeholder{color:#6f675d}
+#vm .fld:focus-within{border-color:var(--gold);background:rgba(217,181,108,.05);box-shadow:0 0 0 4px rgba(217,181,108,.12)}
+#vm .emsg{display:none;grid-column:1/-1;font-size:13px;color:var(--err);margin-top:6px}
+#vm .fld.err{border-color:var(--err)}
+#vm .fld.err .emsg,#vm .cons.err .emsg{display:block}
+.fail{color:var(--err);font-size:14px;margin-top:12px;text-align:center}
+.fail[hidden],#lead-form[hidden],.vsl-done[hidden]{display:none}
+.vsl-done{text-align:center;padding:22px 0 10px;outline:none}
+.vsl-done h3{font-size:26px;color:var(--ink);margin-bottom:10px}
+.vsl-done p{color:var(--ink2);font-size:16px;line-height:1.55}
+
+/* Форма «Связаться с менеджером» под результатом теста (версия с формой): поля и согласие те же, что на других страницах клуба */
+.t-lead{margin-top:22px}
+.t-lead[hidden]{display:none}
+.t-lead-h{font-size:24px;line-height:1.2;color:var(--ink);margin-bottom:10px}
+.t-lead-p{font-size:15.5px;line-height:1.55;color:var(--ink2);margin-bottom:20px}
+.t-lead .btn{min-height:68px;font-size:17.5px;border-radius:18px;text-decoration:none}
+.t-lead .btn .arr{width:50px;height:50px;border-radius:14px}
+.t-lead .vsl-done .btn{margin-top:18px}
+@media (max-width:520px){.t-lead-h{font-size:21px}}
+.t-lead #lead-form{padding:0}   /* у формы на других страницах свой внутренний отступ, здесь лишний */
+.t-lead.sent .t-lead-h,.t-lead.sent .t-lead-p{display:none}
+
 </style>
 
 </head>
@@ -1015,6 +1078,48 @@ html.tm-lock,html.tm-lock body{overflow:hidden}
     <div class="tst" id="tst">
       <div class="t-run" id="t-run" aria-live="polite"></div>
       <div class="t-res" id="t-res" aria-live="polite" hidden></div>
+      <div class="t-lead" id="t-lead" hidden>
+        <h3 class="hf t-lead-h">Menejer bilan bogʻlanish</h3>
+        <p class="t-lead-p">Ism va telefoningizni qoldiring: arizangiz qabul qilinadi, soʻng sizni Telegramda menejer bilan suhbatga oʻtkazamiz.</p>
+        <form id="lead-form" data-form-id="club_test_manager" novalidate autocomplete="on">
+          <div class="fld" data-f="name">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>
+            <div><label for="f-name">Ismingiz</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Masalan, Madina" maxlength="60"></div>
+            <span class="emsg" role="alert">Ismingizni kiriting (kamida 2 harf)</span>
+          </div>
+          <div class="fld" data-f="phone">
+            <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>
+            <div><label for="f-phone">Telefon (Telegram raqami)</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67" maxlength="25"></div>
+            <span class="emsg" role="alert">Raqamni davlat kodi bilan toʻliq kiriting</span>
+          </div>
+        <div class="cons" data-f="consent">
+          <input id="c-main" name="consent_main" type="checkbox" aria-required="true" aria-describedby="c-main-full">
+          <div class="cons-body">
+            <label for="c-main">Bogʻlanish va maslahat berish maqsadida shaxsiy maʼlumotlarimni qayta ishlashga rozilik bildiraman.</label>
+            <button type="button" class="cons-more" aria-expanded="false" aria-controls="c-main-full" data-more="Batafsil" data-less="Yopish">Batafsil</button>
+            <div class="cons-full" id="c-main-full"><div>«Uranus Investment Capital» MChJga men bilan bogʻlanish hamda yopiq klub boʻyicha maslahat berish maqsadida, <a class="legal-link" href="https://uranus.mercuryedu.uz/pages/privacyuranus" target="_blank" rel="noopener noreferrer">Maxfiylik siyosatida</a> koʻrsatilgan shartlar va hajmda shaxsiy maʼlumotlarimni qayta ishlashga rozilik bildiraman.</div></div>
+          </div>
+          <span class="emsg" role="alert">Arizani yuborish uchun rozilik katagini belgilang</span>
+        </div>
+        <div class="cons cons-opt">
+          <input id="c-ads" name="consent_ads" type="checkbox" aria-describedby="c-ads-full">
+          <div class="cons-body">
+            <label for="c-ads">Klub, kurslar va tadbirlar haqidagi yangiliklar hamda reklama xabarnomalarini qabul qilishga roziman.</label>
+            <button type="button" class="cons-more" aria-expanded="false" aria-controls="c-ads-full" data-more="Batafsil" data-less="Yopish">Batafsil</button>
+            <div class="cons-full" id="c-ads-full"><div>«Uranus Investment Capital» MChJdan klub, kurslar va tadbirlar haqidagi yangiliklar hamda reklama xabarnomalarini (taklifnomalar, maxsus takliflar) telefon, SMS, e-mail va Telegram orqali qabul qilishga, shuningdek, ushbu maqsadda <a class="legal-link" href="https://uranus.mercuryedu.uz/pages/privacyuranus" target="_blank" rel="noopener noreferrer">Maxfiylik siyosatiga</a> shaxsiy maʼlumotlarimni qayta ishlashga roziman. Rozilik bekor qilingunga qadar amal qiladi. Uni istalgan vaqtda xabardagi «Obunani bekor qilish» havolasi orqali yoki <a class="legal-link" href="https://uranus.mercuryedu.uz/pages/privacyuranus" target="_blank" rel="noopener noreferrer">Maxfiylik siyosatida</a> koʻrsatilgan kompaniya kontaktlariga murojaat qilish yoʻli bilan qaytarib olish mumkin.</div></div>
+          </div>
+        </div>
+          <button class="btn" type="submit"><span>Menejer bilan bogʻlanish</span><i class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>
+          <p class="fail" id="fail" role="alert" hidden>Yuborib boʻlmadi. Internetni tekshirib, qayta urinib koʻring.</p>
+        </form>
+        <div class="vsl-done" id="done" role="status" tabindex="-1" hidden>
+          <h3 class="hf">Rahmat! Arizangiz qabul qilindi</h3>
+          <p>Hozir sizni Telegramda menejer bilan suhbatga oʻtkazamiz. Oʻtmasa, tugmani bosing.</p>
+          <a class="btn" id="t-go" href="#" target="_blank" rel="noopener noreferrer" data-manager="test_form"><span>Telegramda ochish</span><i class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -1033,6 +1138,7 @@ html.tm-lock,html.tm-lock body{overflow:hidden}
   // Имена для Google Analytics 4 (через GTM): отдельные от основной страницы, чтобы отчёты не склеивались
   var GA4_NAMES = {"PageView": "test_page_view", "TestOpen": "test_open", "TestClose": "test_close", "TestStart": "test_start", "TestAnswer": "test_answer", "TestComplete": "test_complete",
     "TestPassed": "test_passed", "TestFailed": "test_failed", "BotClick": "test_bot_click", "ManagerClick": "test_manager_click", "CourseClick": "test_course_click",
+    "LeadComplete": "test_lead_complete", "FormStart": "test_form_start", "SubmitClick": "test_submit_click", "FormError": "test_form_error", "ManagerRedirect": "test_manager_redirect",
     "CTAClick": "test_cta_click", "Scroll50": "test_scroll_50", "Scroll90": "test_scroll_90"};
   var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 
@@ -1071,6 +1177,13 @@ html.tm-lock,html.tm-lock body{overflow:hidden}
       if (eventId) window.fbq('trackCustom', full, data, { eventID: eventId });
       else window.fbq('trackCustom', full, data);
     } catch (e) {}
+  };
+
+  // Событие без префикса ClubTest_ (для отдельной конверсии в рекламе): то же имя в dataLayer (GTM, GA4) и в Meta Pixel
+  window.trackRaw = function (name, params, eventId) {
+    var data = Object.assign({}, BASE, window.clubUtm(), params || {});
+    try { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: name }, data)); } catch (e) {}
+    try { if (window.fbq) { if (eventId) window.fbq('trackCustom', name, data, { eventID: eventId }); else window.fbq('trackCustom', name, data); } } catch (e) {}
   };
 
   window.trackEvent('PageView');
@@ -1205,6 +1318,115 @@ window.TEST = {
 };
 </script>
 <script>
+// Форма заявки с отправкой в amoCRM: в окне (VSL-воронка на отдел продаж) или прямо на странице (подкаст, там окна #vm нет)
+(function () {
+  // Поля вебхука строго по ссылке от технаря: name, phone, pipeline_id, status_id, tag_id; lead_name уходит, только если задан
+  var AMO = { url: 'https://uranusinvest26.salesof.tech/target_lesson/wh.php', pipeline_id: '9281542', status_id: '83145282', tag_id: '249079', lead_name: 'Квалификатор связь ОП' };
+
+  var vm = document.getElementById('vm'), box = vm && vm.querySelector('.tm-box');
+  var form = document.getElementById('lead-form'), done = document.getElementById('done'), failBox = document.getElementById('fail');
+  var btn = form.querySelector('.btn');
+  var cMain = form.elements.consent_main, consBox = form.querySelector('[data-f="consent"]');
+  var sending = false, started = false, opener = null;
+  var FORM_ID = form.getAttribute('data-form-id') || 'club_vsl_manager';   // имя формы в аналитике
+  function track(n, p, id) { if (window.trackEvent) window.trackEvent(n, p, id); }
+  function setErr(name, on) { form.querySelector('[data-f="' + name + '"]').classList.toggle('err', on); }
+
+  // ===== Окно =====
+  function open(from) {
+    opener = from; vm.hidden = false; document.documentElement.classList.add('tm-lock');
+    void vm.offsetWidth; vm.classList.add('on');
+    (done.hidden ? form.elements.name : done).focus({ preventScroll: true });
+    track('FormOpen', { form_id: FORM_ID });
+  }
+  function close() {
+    vm.classList.remove('on'); document.documentElement.classList.remove('tm-lock');
+    setTimeout(function () { vm.hidden = true; }, 260);
+    if (opener) opener.focus({ preventScroll: true });
+  }
+  if (vm) document.addEventListener('click', function (e) {
+    var o = e.target.closest('[data-open-form]');
+    if (o) open(o); else if (e.target.closest('[data-close]')) close();
+  });
+  if (vm) document.addEventListener('keydown', function (e) {
+    if (vm.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab') {                                   // фокус не уходит за пределы окна
+      var f = [].filter.call(box.querySelectorAll('button, input, a[href]'), function (el) { return el.offsetParent && !el.disabled; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  // ===== Форма =====
+  // «начал заполнять»: по первому набранному символу, а не по открытию окна
+  form.addEventListener('input', function () { if (!started) { started = true; track('FormStart', { form_id: FORM_ID }); } });
+  btn.addEventListener('click', function () { track('SubmitClick', { form_id: FORM_ID }); });
+  ['name', 'phone'].forEach(function (n) { form.elements[n].addEventListener('input', function () { setErr(n, false); }); });
+  cMain.addEventListener('change', function () { setErr('consent', false); });
+  Array.prototype.forEach.call(form.querySelectorAll('.cons-more'), function (b) {   // «Batafsil»: полный текст согласия
+    b.addEventListener('click', function () {
+      var full = document.getElementById(b.getAttribute('aria-controls')), isOpen = full.classList.toggle('open');
+      b.setAttribute('aria-expanded', isOpen); b.textContent = isOpen ? b.getAttribute('data-less') : b.getAttribute('data-more');
+    });
+  });
+
+  function success(leadId) {
+    if (!done.hidden) return;
+    form.hidden = true; done.hidden = false; if (vm) vm.setAttribute('data-s', 'done');   // прячем подсказку над формой
+    done.focus({ preventScroll: true });
+    track('LeadComplete', { lead_id: leadId, form_id: FORM_ID }, leadId);   // КОНВЕРСИЯ: заявка отправлена
+    document.dispatchEvent(new CustomEvent('lead:done', { detail: { leadId: leadId } }));   // сигнал для страниц, которым нужно действие после заявки
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sending) return;
+    var name = form.elements.name.value.trim();
+    var phone = form.elements.phone.value.replace(/\D/g, ''); if (phone.length === 9) phone = '998' + phone;
+    var okName = name.length >= 2, okPhone = phone.length >= 11 && phone.length <= 15, okCons = cMain.checked;
+    setErr('name', !okName); setErr('phone', !okPhone); setErr('consent', !okCons);
+    if (!okName || !okPhone || !okCons) {
+      track('FormError', { form_id: FORM_ID, error_type: 'validation' });
+      if (!okCons) { consBox.classList.remove('shake'); void consBox.offsetWidth; consBox.classList.add('shake'); }
+      return;
+    }
+    sending = true; btn.disabled = true; failBox.hidden = true;
+    var leadId = form.dataset.leadId || (form.dataset.leadId = 'L' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+    var url = AMO.url + '?name=' + encodeURIComponent(name) + '&phone=' + phone + '&pipeline_id=' + AMO.pipeline_id +
+      '&status_id=' + AMO.status_id + '&tag_id=' + AMO.tag_id + (AMO.lead_name ? '&lead_name=' + encodeURIComponent(AMO.lead_name) : '');
+    // Ответ чужого домена прочитать нельзя: ждём, что запрос ушёл; если через 5 с тишина, тоже считаем отправленным
+    var timer = setTimeout(function () { success(leadId); }, 5000);
+    fetch(url, { method: 'GET', mode: 'no-cors', keepalive: true })
+      .then(function () { clearTimeout(timer); success(leadId); })
+      .catch(function () {                                    // нет сети: показываем ошибку, можно нажать ещё раз
+        clearTimeout(timer); sending = false; btn.disabled = false; failBox.hidden = false;
+        track('FormError', { form_id: FORM_ID, error_type: 'send_failed' });
+      });
+  });
+})();
+</script>
+<script>
+// Квалификатор с формой: после отправки заявки (событие lead:done от vsl_form.js) переводим человека в диалог с менеджером в Telegram.
+// Ссылку (ту же, что раньше стояла в кнопке) test.js кладёт в атрибут data-go блока #t-lead.
+(function () {
+  var lead = document.getElementById('t-lead'), link = document.getElementById('t-go');
+  if (!lead || !link) return;
+  document.addEventListener('lead:done', function (e) {
+    if (window.trackRaw) window.trackRaw('qualifier_lead_op', { lead_id: e.detail.leadId, form_id: 'club_test_manager' }, e.detail.leadId + '_q');   // УНИКАЛЬНАЯ КОНВЕРСИЯ: заявка с квалификатора
+    var url = lead.getAttribute('data-go'); if (!url) return;
+    lead.classList.add('sent');                               // прячем заголовок и пояснение над формой, остаётся только «Rahmat!»
+    link.href = url;                                          // запасная кнопка, если автопереход не сработает (например, во встроенном браузере Instagram)
+    setTimeout(function () {
+      if (window.trackEvent) window.trackEvent('ManagerRedirect', { destination: 'telegram manager' });
+      location.href = url;
+    }, 900);                                                  // пауза: заявка и событие пикселя успевают уйти
+  });
+})();
+</script>
+<script>
 // Тест клуба в окне по центру экрана (фон размыт и затемнён): 10 вопросов по одному, подсчёт баллов, итог с шкалой и нужной кнопкой.
 // Никуда не переводит и ничего не отправляет в таблицы.
 (function () {
@@ -1215,6 +1437,7 @@ window.TEST = {
   var tm = document.getElementById('tm'), box = tm && tm.querySelector('.tm-box'), tst = document.getElementById('tst');
   var run = document.getElementById('t-run'), res = document.getElementById('t-res');
   if (!T || !tm || !run || !res) return;
+  var lead = document.getElementById('t-lead');   // форма «связаться с менеджером»: есть только в версии с формой, там она вместо кнопки менеджеру
   var N = T.q.length, cur = 0, answers = [], orders = [], started = false, done = false, lastFocus = null, pushed = false;
   function track(n, p) { if (window.trackEvent) window.trackEvent(n, p); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -1234,7 +1457,7 @@ window.TEST = {
       '<h3 class="t-q" tabindex="-1">' + esc(q.t) + '</h3><div class="t-opts" role="group" aria-label="' + esc(q.t) + '">' +
       orders[cur].map(function (o, i) { return '<button type="button" class="t-opt' + (answers[cur] === i ? ' sel' : '') + '" data-i="' + i + '"><span class="t-mk"></span><span class="t-tx">' + esc(o.text) + '</span></button>'; }).join('') +
       '</div>' + (cur > 0 ? '<button type="button" class="t-back" id="t-back">← ' + UI.back + '</button>' : '');
-    run.hidden = false; res.hidden = true; tm.setAttribute('data-s', cur === 0 ? 'first' : 'q'); tst.scrollTop = 0;
+    run.hidden = false; res.hidden = true; if (lead) lead.hidden = true; tm.setAttribute('data-s', cur === 0 ? 'first' : 'q'); tst.scrollTop = 0;
     requestAnimationFrame(function () { var b = run.querySelector('.t-bar u'); if (b) b.style.width = ((cur + 1) / N * 100) + '%'; });
   }
 
@@ -1259,7 +1482,8 @@ window.TEST = {
     var btn = pass ? '<a class="btn" href="' + botLink() + '" target="_blank" rel="noopener noreferrer" data-bot="test_result"><span>' + UI.botBtn + '</span><i class="arr">' + PLANE + '</i></a>' : MGR;
     // не набрали баллы и задан блок course: сначала кнопка курса, ниже приписка и вторая кнопка «Задать вопрос» (менеджер)
     if (!pass && T.course) btn = '<a class="btn" href="' + COURSE + '" target="_blank" rel="noopener noreferrer" data-course="test_result"><span>' + esc(T.course.btn) + '</span><i class="arr">' + ARROW + '</i></a>' +
-      '<p class="tr-ask">' + esc(T.course.ask) + '</p>' + '<a class="btn btn-q" href="' + MANAGER + '" target="_blank" rel="noopener noreferrer" data-manager="test_result"><span>' + esc(T.course.mgrBtn) + '</span><i class="arr">' + PLANE + '</i></a>';
+      (lead ? '' : '<p class="tr-ask">' + esc(T.course.ask) + '</p>' + '<a class="btn btn-q" href="' + MANAGER + '" target="_blank" rel="noopener noreferrer" data-manager="test_result"><span>' + esc(T.course.mgrBtn) + '</span><i class="arr">' + PLANE + '</i></a>');
+    if (lead) { lead.hidden = pass; if (!pass) { lead.setAttribute('data-go', MANAGER); if (!T.course) btn = ''; } }   // не сдал: показываем форму, а диалог менеджера (куда вела кнопка) запоминаем для перехода после заявки
     res.className = 't-res tr-' + (pass ? 'pass' : 'fail') + ' lv' + kOf(li);
     res.innerHTML =
       '<div class="tr-top"><div class="tr-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rg-bg" cx="60" cy="60" r="52"/><circle class="rg-fg" cx="60" cy="60" r="52" style="stroke-dasharray:' + C.toFixed(1) + ';stroke-dashoffset:' + C.toFixed(1) + '" data-off="' + off.toFixed(1) + '"/></svg>' +
@@ -1276,7 +1500,7 @@ window.TEST = {
   }
 
   // ---------- окно: открыть / закрыть ----------
-  function focusables() { return Array.prototype.filter.call(box.querySelectorAll('button,a[href],[tabindex]:not([tabindex="-1"])'), function (e) { return !e.disabled && e.offsetParent !== null; }); }
+  function focusables() { return Array.prototype.filter.call(box.querySelectorAll('button,a[href],input,[tabindex]:not([tabindex="-1"])'), function (e) { return !e.disabled && e.offsetParent !== null; }); }
   function setBg(on) {   // пока окно открыто, страница под ним недоступна для клавиатуры и экранных дикторов
     var page = document.querySelector('.page'); if (!page) return;
     if (on) { page.setAttribute('inert', ''); page.setAttribute('aria-hidden', 'true'); } else { page.removeAttribute('inert'); page.removeAttribute('aria-hidden'); }

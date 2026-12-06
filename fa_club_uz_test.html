@@ -1081,7 +1081,7 @@ html.tm-lock,html.tm-lock body{overflow:hidden}
       <div class="t-lead" id="t-lead" hidden>
         <h3 class="hf t-lead-h">Menejer bilan bogʻlanish</h3>
         <p class="t-lead-p">Ism va telefoningizni qoldiring: arizangiz qabul qilinadi, soʻng sizni Telegramda menejer bilan suhbatga oʻtkazamiz.</p>
-        <form id="lead-form" data-form-id="club_test_manager" novalidate autocomplete="on">
+        <form id="lead-form" data-form-id="club_test_manager" data-track="FormStart" novalidate autocomplete="on">
           <div class="fld" data-f="name">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>
             <div><label for="f-name">Ismingiz</label>
@@ -1138,8 +1138,7 @@ html.tm-lock,html.tm-lock body{overflow:hidden}
   // Имена для Google Analytics 4 (через GTM): отдельные от основной страницы, чтобы отчёты не склеивались
   var GA4_NAMES = {"PageView": "test_page_view", "TestOpen": "test_open", "TestClose": "test_close", "TestStart": "test_start", "TestAnswer": "test_answer", "TestComplete": "test_complete",
     "TestPassed": "test_passed", "TestFailed": "test_failed", "BotClick": "test_bot_click", "ManagerClick": "test_manager_click", "CourseClick": "test_course_click",
-    "LeadComplete": "test_lead_complete", "FormStart": "test_form_start", "SubmitClick": "test_submit_click", "FormError": "test_form_error", "ManagerRedirect": "test_manager_redirect",
-    "CTAClick": "test_cta_click", "Scroll50": "test_scroll_50", "Scroll90": "test_scroll_90"};
+    "FormStart": "test_form_start", "CTAClick": "test_cta_click", "Scroll50": "test_scroll_50", "Scroll90": "test_scroll_90"};
   var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 
   // Метка лида: ссылка вида ?tag=insta1. Слово может быть любым, заранее заданного списка нет.
@@ -1329,7 +1328,8 @@ window.TEST = {
   var cMain = form.elements.consent_main, consBox = form.querySelector('[data-f="consent"]');
   var sending = false, started = false, opener = null;
   var FORM_ID = form.getAttribute('data-form-id') || 'club_vsl_manager';   // имя формы в аналитике
-  function track(n, p, id) { if (window.trackEvent) window.trackEvent(n, p, id); }
+  var allowed = (form.getAttribute('data-track') || '').split(',').filter(Boolean);   // если задано, шлём только эти события формы (квалификатор)
+  function track(n, p, id) { if (window.trackEvent && (!allowed.length || allowed.indexOf(n) > -1)) window.trackEvent(n, p, id); }
   function setErr(name, on) { form.querySelector('[data-f="' + name + '"]').classList.toggle('err', on); }
 
   // ===== Окно =====
@@ -1420,7 +1420,6 @@ window.TEST = {
     lead.classList.add('sent');                               // прячем заголовок и пояснение над формой, остаётся только «Rahmat!»
     link.href = url;                                          // запасная кнопка, если автопереход не сработает (например, во встроенном браузере Instagram)
     setTimeout(function () {
-      if (window.trackEvent) window.trackEvent('ManagerRedirect', { destination: 'telegram manager' });
       location.href = url;
     }, 900);                                                  // пауза: заявка и событие пикселя успевают уйти
   });

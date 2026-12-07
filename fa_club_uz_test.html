@@ -855,7 +855,6 @@ html.tm-lock,html.tm-lock body{overflow:hidden}
 .t-lead-p{font-size:15.5px;line-height:1.55;color:var(--ink2);margin-bottom:20px}
 .t-lead .btn{min-height:68px;font-size:17.5px;border-radius:18px;text-decoration:none}
 .t-lead .btn .arr{width:50px;height:50px;border-radius:14px}
-.t-lead .vsl-done .btn{margin-top:18px}
 @media (max-width:520px){.t-lead-h{font-size:21px}}
 .t-lead #lead-form{padding:0}   /* у формы на других страницах свой внутренний отступ, здесь лишний */
 .t-lead.sent .t-lead-h,.t-lead.sent .t-lead-p{display:none}
@@ -1080,7 +1079,7 @@ html.tm-lock,html.tm-lock body{overflow:hidden}
       <div class="t-res" id="t-res" aria-live="polite" hidden></div>
       <div class="t-lead" id="t-lead" hidden>
         <h3 class="hf t-lead-h">Menejer bilan bogʻlanish</h3>
-        <p class="t-lead-p">Ism va telefoningizni qoldiring: arizangiz qabul qilinadi, soʻng sizni Telegramda menejer bilan suhbatga oʻtkazamiz.</p>
+        <p class="t-lead-p">Ism va telefoningizni qoldiring: menejerimiz tez orada siz bilan bogʻlanadi.</p>
         <form id="lead-form" data-form-id="club_test_manager" data-track="FormStart" novalidate autocomplete="on">
           <div class="fld" data-f="name">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>
@@ -1115,9 +1114,8 @@ html.tm-lock,html.tm-lock body{overflow:hidden}
           <p class="fail" id="fail" role="alert" hidden>Yuborib boʻlmadi. Internetni tekshirib, qayta urinib koʻring.</p>
         </form>
         <div class="vsl-done" id="done" role="status" tabindex="-1" hidden>
-          <h3 class="hf">Rahmat! Arizangiz qabul qilindi</h3>
-          <p>Hozir sizni Telegramda menejer bilan suhbatga oʻtkazamiz. Oʻtmasa, tugmani bosing.</p>
-          <a class="btn" id="t-go" href="#" target="_blank" rel="noopener noreferrer" data-manager="test_form"><span>Telegramda ochish</span><i class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+          <h3 class="hf">Rahmat!</h3>
+          <p>Tez orada siz bilan bogʻlanamiz.</p>
         </div>
       </div>
     </div>
@@ -1409,19 +1407,14 @@ window.TEST = {
 })();
 </script>
 <script>
-// Квалификатор с формой: после отправки заявки (событие lead:done от vsl_form.js) переводим человека в диалог с менеджером в Telegram.
-// Ссылку (ту же, что раньше стояла в кнопке) test.js кладёт в атрибут data-go блока #t-lead.
+// Квалификатор с формой: после отправки заявки (событие lead:done от vsl_form.js) шлём уникальное событие qualifier_lead_op.
+// В Telegram никуда не переводим: заявка ушла в amoCRM, человек видит «Спасибо».
 (function () {
-  var lead = document.getElementById('t-lead'), link = document.getElementById('t-go');
-  if (!lead || !link) return;
+  var lead = document.getElementById('t-lead');
+  if (!lead) return;
   document.addEventListener('lead:done', function (e) {
-    if (window.trackRaw) window.trackRaw('qualifier_lead_op', { lead_id: e.detail.leadId, form_id: 'club_test_manager' }, e.detail.leadId + '_q');   // УНИКАЛЬНАЯ КОНВЕРСИЯ: заявка с квалификатора
-    var url = lead.getAttribute('data-go'); if (!url) return;
     lead.classList.add('sent');                               // прячем заголовок и пояснение над формой, остаётся только «Rahmat!»
-    link.href = url;                                          // запасная кнопка, если автопереход не сработает (например, во встроенном браузере Instagram)
-    setTimeout(function () {
-      location.href = url;
-    }, 900);                                                  // пауза: заявка и событие пикселя успевают уйти
+    if (window.trackRaw) window.trackRaw('qualifier_lead_op', { lead_id: e.detail.leadId, form_id: 'club_test_manager' }, e.detail.leadId + '_q');   // УНИКАЛЬНАЯ КОНВЕРСИЯ: заявка с квалификатора
   });
 })();
 </script>
@@ -1482,7 +1475,7 @@ window.TEST = {
     // не набрали баллы и задан блок course: сначала кнопка курса, ниже приписка и вторая кнопка «Задать вопрос» (менеджер)
     if (!pass && T.course) btn = '<a class="btn" href="' + COURSE + '" target="_blank" rel="noopener noreferrer" data-course="test_result"><span>' + esc(T.course.btn) + '</span><i class="arr">' + ARROW + '</i></a>' +
       (lead ? '' : '<p class="tr-ask">' + esc(T.course.ask) + '</p>' + '<a class="btn btn-q" href="' + MANAGER + '" target="_blank" rel="noopener noreferrer" data-manager="test_result"><span>' + esc(T.course.mgrBtn) + '</span><i class="arr">' + PLANE + '</i></a>');
-    if (lead) { lead.hidden = pass; if (!pass) { lead.setAttribute('data-go', MANAGER); if (!T.course) btn = ''; } }   // не сдал: показываем форму, а диалог менеджера (куда вела кнопка) запоминаем для перехода после заявки
+    if (lead) { lead.hidden = pass; if (!pass && !T.course) btn = ''; }   // не сдал: вместо кнопки менеджеру показываем форму
     res.className = 't-res tr-' + (pass ? 'pass' : 'fail') + ' lv' + kOf(li);
     res.innerHTML =
       '<div class="tr-top"><div class="tr-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rg-bg" cx="60" cy="60" r="52"/><circle class="rg-fg" cx="60" cy="60" r="52" style="stroke-dasharray:' + C.toFixed(1) + ';stroke-dashoffset:' + C.toFixed(1) + '" data-off="' + off.toFixed(1) + '"/></svg>' +

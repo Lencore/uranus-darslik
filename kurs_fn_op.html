@@ -1052,7 +1052,7 @@ fbq('track', 'PageView');
 
 // Форма заявки: проверяем поля и отправляем имя и телефон в amoCRM по хуку.
 (function () {
-  var HOOK = '';   // адрес хука задаётся в build.py; пока пусто, заявки не отправляются
+  var HOOK = 'https://uranusinvest26.salesof.tech/target_lesson/wh.php?pipeline_id=9281542&status_id=83145282&tag_id=250719&lead_name=%D0%A1%D0%BE%D0%BB%D0%BE%20%D0%BA%D1%83%D1%80%D1%81%20%D1%84%D0%BE%D1%80%D0%BC%D0%B0%20%D0%9E%D0%9F';   // адрес хука задаётся в build.py; пока пусто, заявки не отправляются
   var form = document.getElementById('lead-form');
   var msg = document.getElementById('form-msg');
   var nameEl = document.getElementById('f-name');
@@ -1089,7 +1089,7 @@ fbq('track', 'PageView');
 
     var url = new URL(HOOK);
     url.searchParams.set('name', name);
-    url.searchParams.set('phone', phone);
+    url.searchParams.set('phone', phone.length === 9 ? '998' + phone : phone);   // 9 цифр = номер без кода Узбекистана
     button.disabled = true;
     var leadId = 'C' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     // ответ amoCRM прочитать нельзя (no-cors), поэтому ошибкой считаем только отсутствие связи

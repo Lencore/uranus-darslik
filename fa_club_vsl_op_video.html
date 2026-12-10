@@ -603,7 +603,7 @@ html.tm-lock,html.tm-lock body{overflow:hidden}
 // Форма заявки с отправкой в amoCRM: в окне (VSL-воронка на отдел продаж) или прямо на странице (подкаст, там окна #vm нет)
 (function () {
   // Поля вебхука строго по ссылке от технаря: name, phone, pipeline_id, status_id, tag_id; lead_name уходит, только если задан
-  var AMO = { url: 'https://uranusinvest26.salesof.tech/target_lesson/wh.php', pipeline_id: '9281542', status_id: '83145282', tag_id: '249007', lead_name: 'VSL воронка ОП' };
+  var AMO = { url: 'https://uranusinvest26.salesof.tech/target_lesson/wh.php', pipeline_id: '9281542', status_id: '83145282', tag_id: '249331', lead_name: 'ВСЛ форма ОП' };
 
   var vm = document.getElementById('vm'), box = vm && vm.querySelector('.tm-box');
   var form = document.getElementById('lead-form'), done = document.getElementById('done'), failBox = document.getElementById('fail');
@@ -611,7 +611,8 @@ html.tm-lock,html.tm-lock body{overflow:hidden}
   var cMain = form.elements.consent_main, consBox = form.querySelector('[data-f="consent"]');
   var sending = false, started = false, opener = null;
   var FORM_ID = form.getAttribute('data-form-id') || 'club_vsl_manager';   // имя формы в аналитике
-  function track(n, p, id) { if (window.trackEvent) window.trackEvent(n, p, id); }
+  var allowed = (form.getAttribute('data-track') || '').split(',').filter(Boolean);   // если задано, шлём только эти события формы (квалификатор)
+  function track(n, p, id) { if (window.trackEvent && (!allowed.length || allowed.indexOf(n) > -1)) window.trackEvent(n, p, id); }
   function setErr(name, on) { form.querySelector('[data-f="' + name + '"]').classList.toggle('err', on); }
 
   // ===== Окно =====
@@ -660,6 +661,7 @@ html.tm-lock,html.tm-lock body{overflow:hidden}
     form.hidden = true; done.hidden = false; if (vm) vm.setAttribute('data-s', 'done');   // прячем подсказку над формой
     done.focus({ preventScroll: true });
     track('LeadComplete', { lead_id: leadId, form_id: FORM_ID }, leadId);   // КОНВЕРСИЯ: заявка отправлена
+    document.dispatchEvent(new CustomEvent('lead:done', { detail: { leadId: leadId } }));   // сигнал для страниц, которым нужно действие после заявки
   }
 
   form.addEventListener('submit', function (e) {

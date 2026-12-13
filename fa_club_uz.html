@@ -1206,7 +1206,7 @@ html[lang="uz"] .who b{margin:1px 0 3px}
     var amoUrl = '';
     if (AMO.url) {
       // ссылка строго как дал Руслан: только name, phone, pipeline_id, status_id, tag_id (в этом порядке), без дополнительных полей
-      amoUrl = AMO.url + '?name=' + encodeURIComponent(name) + '&phone=' + phone + '&pipeline_id=' + AMO.pipeline_id + '&status_id=' + AMO.status_id + '&tag_id=' + AMO.tag_id;
+      amoUrl = AMO.url + '?name=' + encodeURIComponent(name) + '&phone=' + phone + '&pipeline_id=' + AMO.pipeline_id + '&status_id=' + AMO.status_id + '&tag_id=' + AMO.tag_id + '&lead_name=' + encodeURIComponent('ВСЛ1 клуб ОП бот');
     }
     if (amoUrl && !WEBHOOK) {
       var done = false, finish = function () { if (done) return; done = true; success(name, leadId); };
